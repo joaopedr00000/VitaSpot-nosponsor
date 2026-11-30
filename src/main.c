@@ -1,5 +1,8 @@
 #include <SDL.h>
 #include <stdio.h>
+#ifdef __vita__
+#include "../migration_screen.h"
+#endif
 
 #include "app.h"
 #include "gfx/gfx.h"
@@ -45,6 +48,9 @@ int main(int argc, char *argv[])
 {
     (void)argc;
     (void)argv;
+#ifdef __vita__
+    if(!fork_migration_screen("ux0:data/VitaSpotNoSponsor","VTAM00001","VSNS00001","ux0:data/VitaSpot","ux0:data/VitaAM")) return 0;
+#endif
     platform_init();
 
     /* Touch arrives as finger events; don't also synthesise mouse clicks. */

@@ -1,0 +1,3 @@
+# Identity migration
+
+Close the old app. Use VitaShell USB to access ux0, including hidden files, or copy the required folders from FTP to your PC. Run `python scripts/backup_legacy.py /path/to/ux0 /encrypted-drive/vitaspot-old.zip --private-destination`. Keep the ZIP on an encrypted private local drive: it includes credentials and is not itself encrypted. It verifies ZIP and SHA-256, backs up the old app, data/VitaSpot, data/VitaAM and title-specific savedata. Never upload it. Install the new VPK separately. The first-launch screen lets you exit for backup or acknowledge your choice. Sign in separately. Neither the old app nor its data is removed or moved. Keep the old VPK as well. No full system backup or restore guarantee.

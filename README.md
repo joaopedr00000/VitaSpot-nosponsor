@@ -63,7 +63,7 @@ cargo run --release --bin vam-login -- --out credentials.json
 
 This opens Spotify's login page in your browser and writes
 `credentials.json`. Copy it to the Vita as
-`ux0:data/VitaSpot/credentials.json`; VitaSpot picks it up while on the login
+`ux0:data/VitaSpotNoSponsor/credentials.json`; VitaSpot picks it up while on the login
 screen.
 
 
@@ -196,7 +196,7 @@ does.
 
 ## Data, logs and troubleshooting
 
-On the Vita everything lives in `ux0:data/VitaSpot/`. On desktop it is SDL's
+On the Vita everything lives in `ux0:data/VitaSpotNoSponsor/`. On desktop it is SDL's
 per-user folder, or the folder named by `VAM_DATA_DIR`.
 
 | File | Purpose |
@@ -247,3 +247,6 @@ uploads)`).
   [Noto Sans CJK](https://github.com/notofonts/noto-cjk) (SIL OFL,
   `assets/fonts/LICENSE-NotoSansCJK.txt`).
 - SDL2, SDL2_ttf and SDL2_image (zlib licence), built with VitaSDK.
+
+## Next update: new identity (unreleased)
+`VSNS00001` installs separately from `VTAM00001`. Keep the old bubble and data. See `docs/TITLE_ID_BACKUP.md`.

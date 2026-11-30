@@ -71,7 +71,7 @@ if(VITA)
     include("$ENV{VITASDK}/share/vita.cmake" REQUIRED)
 
     set(VITA_APP_NAME "VitaSpot")
-    set(VITA_TITLEID "VTAM00001")
+    set(VITA_TITLEID "VSNS00001")
     set(VITA_VERSION "01.00")
 
     target_include_directories(VitaSpot PRIVATE $ENV{VITASDK}/arm-vita-eabi/include/SDL2)
@@ -82,7 +82,7 @@ if(VITA)
     target_link_libraries(VitaSpot PRIVATE
         SDL2_ttf SDL2_image SDL2
         freetype harfbuzz png jpeg webpdemux webp sharpyuv z bz2
-        SceDisplay_stub SceCtrl_stub SceAudio_stub SceAudioIn_stub SceSysmodule_stub
+        SceSysmem_stub SceIofilemgr_stub SceDisplay_stub SceCtrl_stub SceAudio_stub SceAudioIn_stub SceSysmodule_stub
         SceGxm_stub SceCommonDialog_stub SceAppMgr_stub SceAppUtil_stub SceTouch_stub
         SceHid_stub SceMotion_stub ScePower_stub SceProcessmgr_stub SceKernelDmacMgr_stub
         SceIme_stub SceAVConfig_stub SceRegistryMgr_stub pthread m

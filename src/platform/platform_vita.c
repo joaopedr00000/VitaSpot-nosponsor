@@ -15,9 +15,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define DATA_DIR "ux0:data/VitaSpot/"
-/* Data folder used before the app was renamed from VitaAM. */
-#define OLD_DATA_DIR "ux0:data/VitaAM"
+#define DATA_DIR "ux0:data/VitaSpotNoSponsor/"
 
 /* Lower runs first (user range 64..191). Backend pthreads default to 159,
  * which used to outrank this thread's 160 and stall frames; the backend now
@@ -53,11 +51,7 @@ void platform_init(void)
     sceAppUtilSystemParamGetInt(SCE_SYSTEM_PARAM_ID_ENTER_BUTTON, &enter);
     g_swap_confirm = enter == SCE_SYSTEM_PARAM_ENTER_BUTTON_CIRCLE;
 
-    /* One-time move from the old folder so the saved login and caches
-       survive the rename. Only when the new folder doesn't exist yet. */
-    SceIoStat st;
-    if (sceIoGetstat("ux0:data/VitaSpot", &st) < 0 && sceIoGetstat(OLD_DATA_DIR, &st) >= 0)
-        sceIoRename(OLD_DATA_DIR, "ux0:data/VitaSpot");
+    /* The original and legacy directories must never be moved. */
     sceIoMkdir(DATA_DIR, 0777);
 }
 
